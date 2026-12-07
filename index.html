@@ -1,0 +1,797 @@
+?variant="standard" id="73182" title="Analyst Diya – Premium Landing Page HTML"}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#09040b">
+
+<title>Analyst Diya | Cricket Insights</title>
+
+<meta name="description" content="Explore cricket match insights, analytical perspectives and match-day reports with Analyst Diya.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ff4fa3;
+    --hot: #ff1689;
+    --light: #ffb9dc;
+    --purple: #bd65ff;
+    --bg: #09040b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 12px;
+    background:
+        radial-gradient(ellipse at 50% 5%, #3b1030 0%, transparent 48%),
+        radial-gradient(ellipse at 5% 90%, #200b2c 0%, transparent 40%),
+        #09040b;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* BACKGROUND EFFECTS */
+
+.ambient {
+    position: fixed;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .23;
+    pointer-events: none;
+    animation: ambientMove 8s infinite alternate ease-in-out;
+}
+
+.a1 {
+    background: #ff1689;
+    top: -100px;
+    left: -90px;
+}
+
+.a2 {
+    background: #a43bff;
+    bottom: -120px;
+    right: -80px;
+    animation-delay: -4s;
+}
+
+@keyframes ambientMove {
+    to {
+        transform: translate(50px, 60px) scale(1.3);
+    }
+}
+
+/* MAIN CARD */
+
+.card {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 23px 20px 15px;
+    border-radius: 27px;
+    background:
+        linear-gradient(145deg, rgba(40,18,39,.98), rgba(12,7,15,.99) 55%, rgba(32,10,30,.98));
+    border: 1px solid rgba(255,113,183,.35);
+    box-shadow:
+        0 0 35px rgba(255,30,143,.13),
+        0 25px 80px rgba(0,0,0,.65),
+        inset 0 1px rgba(255,255,255,.08);
+    animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        #ff1689,
+        transparent,
+        #bd65ff,
+        transparent
+    );
+    opacity: .55;
+    animation: borderRotate 8s linear infinite;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 26px;
+    background: #100913;
+}
+
+@keyframes borderRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* TOP LABEL */
+
+.top-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.top-label span {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 800;
+    color: #ff9acb;
+    text-transform: uppercase;
+}
+
+.top-label i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 12px var(--pink);
+}
+
+/* LOGO AREA */
+
+.logo-stage {
+    width: 122px;
+    height: 122px;
+    position: relative;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-glow {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #ff1689;
+    filter: blur(35px);
+    opacity: .38;
+    animation: glowPulse 2.5s infinite alternate;
+}
+
+@keyframes glowPulse {
+    to {
+        opacity: .7;
+        transform: scale(1.2);
+    }
+}
+
+.orbit {
+    position: absolute;
+    width: 118px;
+    height: 118px;
+    border: 1px dashed rgba(255,119,190,.65);
+    border-radius: 50%;
+    animation: orbit 15s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "✦";
+    position: absolute;
+    color: #ff80c0;
+    font-size: 13px;
+}
+
+.orbit::before {
+    top: 8px;
+    right: 13px;
+}
+
+.orbit::after {
+    bottom: 8px;
+    left: 13px;
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
+
+.logo-img {
+    position: relative;
+    z-index: 2;
+    width: 87px;
+    height: 87px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff8dc6;
+    box-shadow:
+        0 0 15px #ff1689,
+        0 0 35px rgba(255,22,137,.5);
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    50% { transform: translateY(-5px); }
+}
+
+/* MOVING FLARES */
+
+.spark {
+    position: absolute;
+    z-index: 3;
+    color: #ff9bd0;
+    animation: sparkMove 2.5s infinite ease-in-out;
+}
+
+.s1 { top: 2px; left: 15px; font-size: 14px; }
+.s2 { bottom: 8px; right: 10px; font-size: 18px; animation-delay: .7s; }
+.s3 { top: 35px; right: 0; font-size: 10px; animation-delay: 1.2s; }
+.s4 { bottom: 30px; left: 0; font-size: 11px; animation-delay: .4s; }
+
+@keyframes sparkMove {
+    0%,100% {
+        opacity: .3;
+        transform: scale(.7) translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.4) translateY(-8px);
+        text-shadow: 0 0 15px #ff1689;
+    }
+}
+
+/* BRAND NAME */
+
+.brand {
+    text-align: center;
+    position: relative;
+    z-index: 4;
+}
+
+.brand-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 9vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.brand-name .diya {
+    background: linear-gradient(90deg, #fff0f8, #ff70b9, #ffb9dc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 13px rgba(255,65,163,.4));
+}
+
+.brand-name .analyst {
+    color: white;
+}
+
+.waving-butterfly {
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 27px;
+    transform-origin: 50% 70%;
+    animation: butterflyWave 1.4s infinite ease-in-out;
+    filter: drop-shadow(0 0 9px #ff4fa3);
+}
+
+@keyframes butterflyWave {
+    0%,100% { transform: rotate(-13deg) translateY(0); }
+    50% { transform: rotate(15deg) translateY(-6px); }
+}
+
+.tagline {
+    margin-top: 7px;
+    font-family: 'Quicksand', sans-serif;
+    color: #e9b4d2;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* DIVIDER */
+
+.divider {
+    height: 1px;
+    width: 75%;
+    margin: 17px auto;
+    background: linear-gradient(90deg, transparent, #ff5ba9, #c76aff, transparent);
+    opacity: .8;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.intro h2 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.intro h2 span {
+    color: #ff6cb4;
+}
+
+.intro p {
+    margin-top: 5px;
+    color: #bda5b7;
+    font-size: 10.5px;
+    line-height: 1.5;
+}
+
+/* UNIQUE HIGHLIGHTS */
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    position: relative;
+    z-index: 3;
+}
+
+.feature {
+    min-height: 66px;
+    padding: 11px 10px;
+    border-radius: 13px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,79,163,.12), rgba(145,69,185,.08));
+    border: 1px solid rgba(255,124,190,.2);
+    transition: .3s;
+}
+
+.feature::after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 100px;
+    background: rgba(255,255,255,.07);
+    transform: rotate(35deg);
+    top: -40px;
+    left: -80px;
+    animation: featureShine 5s infinite;
+}
+
+@keyframes featureShine {
+    50%,100% { left: 130%; }
+}
+
+.feature-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.feature-icon {
+    font-size: 15px;
+}
+
+.feature-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffe0ef;
+}
+
+.feature-sub {
+    display: block;
+    margin-top: 5px;
+    padding-left: 21px;
+    font-size: 8px;
+    color: #d68cb6;
+    letter-spacing: .6px;
+    font-weight: 600;
+}
+
+/* BUTTERFLY ANIMATION LAYER */
+
+.butterfly-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fly {
+    position: absolute;
+    font-size: 15px;
+    opacity: 0;
+    animation: flyAround 8s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255,100,190,.8));
+}
+
+.fly:nth-child(1) { left: 5%; animation-delay: 0s; }
+.fly:nth-child(2) { left: 85%; animation-delay: 2s; }
+.fly:nth-child(3) { left: 20%; animation-delay: 4s; }
+.fly:nth-child(4) { left: 75%; animation-delay: 6s; }
+.fly:nth-child(5) { left: 50%; animation-delay: 3s; }
+.fly:nth-child(6) { left: 95%; animation-delay: 5s; }
+
+@keyframes flyAround {
+    0% {
+        bottom: -5%;
+        opacity: 0;
+        transform: translateX(0) rotate(-15deg) scale(.6);
+    }
+    15% { opacity: .9; }
+    50% {
+        transform: translateX(35px) rotate(20deg) scale(1.1);
+    }
+    85% { opacity: .7; }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(-25px) rotate(-25deg) scale(.5);
+    }
+}
+
+/* CTA */
+
+.cta-area {
+    position: relative;
+    z-index: 5;
+    margin-top: 19px;
+}
+
+.join-btn {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    outline: none;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #ff1689, #e839a5, #bd55ef);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: .6px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 6px 25px rgba(255,22,137,.35),
+        inset 0 1px rgba(255,255,255,.3);
+    animation: buttonPulse 2s infinite;
+    transition: .3s;
+}
+
+.join-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    height: 100%;
+    width: 70%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    transform: skewX(-20deg);
+    animation: buttonShine 3s infinite;
+}
+
+@keyframes buttonShine {
+    to { left: 150%; }
+}
+
+@keyframes buttonPulse {
+    50% {
+        box-shadow:
+            0 6px 32px rgba(255,22,137,.65),
+            0 0 15px rgba(255,100,190,.25);
+    }
+}
+
+.join-btn:active {
+    transform: scale(.97);
+}
+
+.join-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.join-icon {
+    font-size: 19px;
+}
+
+.cta-caption {
+    text-align: center;
+    margin-top: 9px;
+    color: #d3a9c2;
+    font-size: 9px;
+    letter-spacing: .6px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 17px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.footer-line {
+    color: #806477;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.footer strong {
+    color: #ff86c3;
+    font-weight: 800;
+}
+
+.footer .copyright {
+    margin-top: 5px;
+    color: #624b5d;
+    font-size: 8px;
+}
+
+/* SMALL SCREEN ADJUSTMENT */
+
+@media(max-height: 740px) {
+    .card {
+        padding-top: 15px;
+        padding-bottom: 12px;
+    }
+
+    .top-label { margin-bottom: 9px; }
+    .logo-stage {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 7px;
+    }
+    .logo-img {
+        width: 72px;
+        height: 72px;
+    }
+    .orbit {
+        width: 95px;
+        height: 95px;
+    }
+    .divider {
+        margin: 12px auto;
+    }
+    .intro { margin-bottom: 11px; }
+    .feature { min-height: 60px; }
+    .cta-area { margin-top: 13px; }
+    .footer { margin-top: 12px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient a1"></div>
+<div class="ambient a2"></div>
+
+<main class="card">
+
+    <!-- FLOATING BUTTERFLIES -->
+
+    <div class="butterfly-layer">
+        <span class="fly">🦋</span>
+        <span class="fly">🦋</span>
+        <span class="fly">🦋</span>
+        <span class="fly">🦋</span>
+        <span class="fly">🦋</span>
+        <span class="fly">🦋</span>
+    </div>
+
+    <div class="top-label">
+        <i></i>
+        <span>Beyond Ordinary Analysis</span>
+        <i></i>
+    </div>
+
+    <!-- LOGO -->
+
+    <div class="logo-stage">
+
+        <div class="logo-glow"></div>
+        <div class="orbit"></div>
+
+        <img
+            src="logo.png"
+            alt="Analyst Diya Logo"
+            class="logo-img"
+        >
+
+        <span class="spark s1">✦</span>
+        <span class="spark s2">✧</span>
+        <span class="spark s3">✦</span>
+        <span class="spark s4">✧</span>
+
+    </div>
+
+    <!-- BRAND NAME -->
+
+    <section class="brand">
+
+        <h1 class="brand-name">
+            <span class="analyst">Analyst</span>
+            <span class="diya">Diya</span>
+            <span class="waving-butterfly">🦋</span>
+        </h1>
+
+        <p class="tagline">
+            Elegance Meets Analysis
+        </p>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <h2>
+            A Different Perspective.
+            <span>A Smarter Game.</span>
+        </h2>
+
+        <p>
+            Explore cricket insights, match perspectives<br>
+            and analytical reports in one place.
+        </p>
+
+    </section>
+
+    <!-- HIGHLIGHTS -->
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-top">
+                <span class="feature-icon">🎯</span>
+                <span class="feature-title">Precision Edge</span>
+            </div>
+            <span class="feature-sub">ACCURACY-FOCUSED APPROACH</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-top">
+                <span class="feature-icon">💎</span>
+                <span class="feature-title">Winning Insights</span>
+            </div>
+            <span class="feature-sub">INFORMED MATCH PERSPECTIVES</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-top">
+                <span class="feature-icon">👑</span>
+                <span class="feature-title">8+ Years</span>
+            </div>
+            <span class="feature-sub">EXPERIENCE IN CRICKET ANALYSIS</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-top">
+                <span class="feature-icon">✨</span>
+                <span class="feature-title">Premium Reports</span>
+            </div>
+            <span class="feature-sub">INSIGHTS THAT MATTER</span>
+        </div>
+
+    </section>
+
+    <!-- JOIN BUTTON -->
+
+    <div class="cta-area">
+
+        <button
+            class="join-btn"
+            id="joinTelegram"
+            type="button"
+        >
+            <span class="join-icon">🦋</span>
+            <span>EXPLORE THE COMMUNITY</span>
+            <span>➜</span>
+        </button>
+
+        <p class="cta-caption">
+            ♡ Your Next Cricket Insight Starts Here ♡
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p class="footer-line">
+            A Brand Experience By
+            <strong>Mahadev Growth Studio</strong>
+        </p>
+
+        <p class="copyright">
+            © 2026 Analyst Diya. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</main>
+
+<script>
+
+/* TELEGRAM JOIN - OPENS IN NEW TAB */
+
+document.getElementById("joinTelegram").addEventListener("click", function() {
+
+    const telegramURL = "https://t.me/+V18SiKlR5ZgwYThl";
+
+    const newTab = window.open(
+        telegramURL,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+    if (!newTab) {
+        window.location.href = telegramURL;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
